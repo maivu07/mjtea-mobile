@@ -32,7 +32,29 @@
           "image": "./assets/images/logo.png",
           "imageWidth": 220
         }
-      ]
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow MJtea to use Face ID to unlock the app."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow MJtea to use your photos for your profile picture.",
+          "cameraPermission": "Allow MJtea to use the camera for your profile picture."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow MJtea to use your location to show local weather and the way to the store."
+        }
+      ],
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

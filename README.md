@@ -1,56 +1,61 @@
-# Welcome to your Expo app 👋
+# MJtea
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+MJtea is a mobile ordering app for a small shop that sells milk tea, coffee, tea and pastries. Users can log in, browse the menu, customise their drink, place a pickup order and see their order history. The app was made as the course project for Mobile Programming at Haaga-Helia.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Email login and registration with Firebase Authentication, plus password reset
+- Optional Face ID or fingerprint unlock when the app is opened again
+- Home screen with a drink suggestion based on the local weather (OpenWeatherMap)
+- MJ Points: 1 point for every euro spent, calculated from the order history
+- Menu with categories, search and favourites
+- Product page where the user picks size, sugar level, ice level and toppings, and the price updates right away
+- Cart that is saved on the phone, so it is still there after closing the app
+- Pickup orders saved in Cloud Firestore, order history and "Order again"
+- Profile with a photo from the camera or the photo library
+- Map that shows the store, the distance from the user and a button for directions
+- Call or email the store straight from the app
 
-   ```bash
-   npm install
-   ```
+## Technologies
 
-2. Start the app
+- React Native, Expo SDK 58, TypeScript
+- Expo Router (stack and tab navigation, protected routes)
+- Firebase Authentication and Cloud Firestore
+- OpenWeatherMap REST API (fetch)
+- AsyncStorage for the cart, favourites, Face ID setting and profile photo
 
-   ```bash
-   npx expo start
-   ```
+### Device and Expo APIs
 
-In the output, you'll find options to open the app in a
+| API | Used for |
+| --- | --- |
+| expo-local-authentication | Face ID or fingerprint unlock |
+| expo-image-picker | Profile photo from camera or library |
+| expo-haptics | Vibration when adding to cart and placing an order |
+| expo-location | Local weather and distance to the store |
+| react-native-maps | Store map |
+| expo-linking | Calling, email and directions |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project structure
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+  app/          screens and navigation (Expo Router)
+    (tabs)/     Home, Menu, Orders, Profile
+    product/    product detail page
+  components/   reusable UI parts (buttons, chips, cards)
+  constants/    colours, store details, storage keys
+  context/      app state: auth, cart, favourites, security
+  data/         menu and toppings
+  services/     Firebase, orders, weather, biometrics
+  types/        TypeScript types
+  utils/        price calculation and error messages
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## How to run
 
-### Other setup steps
+1. Install packages: `npm install`
+2. Copy `.env.example` to `.env` and fill in the Firebase config and an OpenWeatherMap API key
+3. In Firebase, turn on Email/Password login and create a Firestore database. The rules are in `firestore.rules`
+4. Start the app: `npx expo start`, then open it in Expo Go or the iOS simulator
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Note: in Expo Go on iPhone, Face ID falls back to the phone passcode. It works fully in a development build.

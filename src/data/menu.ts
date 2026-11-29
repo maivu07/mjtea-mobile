@@ -1,0 +1,142 @@
+import { Category, Product, Topping } from '@/types';
+
+export const CATEGORIES: Category[] = ['Milk tea', 'Coffee', 'Tea', 'Pastry'];
+
+export const LARGE_SIZE_EXTRA = 0.8;
+
+export const TOPPINGS: Topping[] = [
+  { id: 'pearls', name: 'Tapioca pearls', price: 0.6 },
+  { id: 'grass-jelly', name: 'Grass jelly', price: 0.6 },
+  { id: 'pudding', name: 'Egg pudding', price: 0.7 },
+  { id: 'cheese-foam', name: 'Cheese foam', price: 0.9 },
+];
+
+export const PRODUCTS: Product[] = [
+  {
+    id: 'brown-sugar-boba',
+    name: 'Brown Sugar Boba',
+    category: 'Milk tea',
+    description: 'Fresh milk with brown sugar syrup and chewy tapioca pearls.',
+    price: 5.4,
+    color: '#E8CFB4',
+    icon: 'beer-outline',
+    customizable: true,
+    bestSeller: true,
+  },
+  {
+    id: 'classic-milk-tea',
+    name: 'Classic Milk Tea',
+    category: 'Milk tea',
+    description: 'Black tea with milk, a simple favourite.',
+    price: 4.8,
+    color: '#EADBC8',
+    icon: 'beer-outline',
+    customizable: true,
+  },
+  {
+    id: 'taro-milk-tea',
+    name: 'Taro Milk Tea',
+    category: 'Milk tea',
+    description: 'Creamy taro with jasmine green tea and milk.',
+    price: 5.2,
+    color: '#E3D3EA',
+    icon: 'beer-outline',
+    customizable: true,
+  },
+  {
+    id: 'matcha-latte',
+    name: 'Matcha Latte',
+    category: 'Milk tea',
+    description: 'Japanese matcha with oat or dairy milk.',
+    price: 5.2,
+    color: '#D9E0C8',
+    icon: 'leaf-outline',
+    customizable: true,
+    bestSeller: true,
+  },
+  {
+    id: 'vietnamese-coffee',
+    name: 'Vietnamese Coffee',
+    category: 'Coffee',
+    description: 'Strong phin coffee with sweet condensed milk.',
+    price: 4.6,
+    color: '#E6D8CC',
+    icon: 'cafe-outline',
+    customizable: true,
+    bestSeller: true,
+  },
+  {
+    id: 'salted-cream-coffee',
+    name: 'Salted Cream Coffee',
+    category: 'Coffee',
+    description: 'Black coffee topped with a light salted cream.',
+    price: 5.0,
+    color: '#EFE3D4',
+    icon: 'cafe-outline',
+    customizable: true,
+  },
+  {
+    id: 'brown-sugar-latte',
+    name: 'Brown Sugar Latte',
+    category: 'Coffee',
+    description: 'Espresso, milk and brown sugar. Great hot on a cold day.',
+    price: 4.9,
+    color: '#E8CFB4',
+    icon: 'cafe-outline',
+    customizable: true,
+  },
+  {
+    id: 'peach-oolong',
+    name: 'Peach Oolong Tea',
+    category: 'Tea',
+    description: 'Oolong tea with peach and fresh fruit pieces.',
+    price: 4.9,
+    color: '#F0DDB8',
+    icon: 'sunny-outline',
+    customizable: true,
+  },
+  {
+    id: 'passion-fruit-green-tea',
+    name: 'Passion Fruit Green Tea',
+    category: 'Tea',
+    description: 'Jasmine green tea with passion fruit. Fresh and light.',
+    price: 4.7,
+    color: '#F3E3B5',
+    icon: 'sunny-outline',
+    customizable: true,
+  },
+  {
+    id: 'butter-croissant',
+    name: 'Butter Croissant',
+    category: 'Pastry',
+    description: 'A classic butter croissant.',
+    price: 3.2,
+    color: '#EBD3C0',
+    icon: 'restaurant-outline',
+    customizable: false,
+  },
+  {
+    id: 'cinnamon-roll',
+    name: 'Cinnamon Roll',
+    category: 'Pastry',
+    description: 'Soft roll with cinnamon and sugar.',
+    price: 3.5,
+    color: '#E6CDB5',
+    icon: 'restaurant-outline',
+    customizable: false,
+  },
+  {
+    id: 'matcha-cake',
+    name: 'Matcha Cake',
+    category: 'Pastry',
+    description: 'Light sponge cake with matcha cream.',
+    price: 4.2,
+    color: '#D9E0C8',
+    icon: 'restaurant-outline',
+    customizable: false,
+  },
+];
+
+export function getProduct(id: string): Product | undefined {
+  return PRODUCTS.find((p) => p.id === id);
+}
