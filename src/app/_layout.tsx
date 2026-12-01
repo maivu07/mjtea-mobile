@@ -10,6 +10,8 @@ import { FavoritesProvider } from '@/context/FavoritesContext';
 import { SecurityProvider, useSecurity } from '@/context/SecurityContext';
 
 SplashScreen.preventAutoHideAsync();
+//giữ màn hình logo cho tới khi Firebase biết có ai đăng nhập chưa (initializing) 
+// và cài đặt Face ID đã đọc xong (loaded)
 
 export default function RootLayout() {
   return (
@@ -33,7 +35,8 @@ function RootNavigator() {
 
   useEffect(() => {
     if (ready) SplashScreen.hide();
-  }, [ready]);
+  }, [ready]); // khi ready thì gọi SplashScreen.hide() để ẩn màn hình logo
+  // nếu k thì app sẽ nháy qua login rồi mới nhảy vào home
 
   useEffect(() => {
     if (!user) setUnlocked(false);
@@ -44,7 +47,8 @@ function RootNavigator() {
   if (user && faceIdEnabled && !unlocked) {
     return <LockScreen />;
   }
-
+  // guard={!!user}: chỉ khi đã đăng nhập mới vào được
+  // guard={!user}: chỉ khi chưa đăng nhập mới thấy login và register
   return (
     <Stack
       screenOptions={{

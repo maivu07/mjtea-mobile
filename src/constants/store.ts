@@ -1,7 +1,6 @@
-// Replace these with the real MJtea details
 export const STORE = {
   name: 'MJtea',
-  address: '[Street address], Helsinki',
+  address: 'Fleminginkatu 2, Helsinki',
   latitude: 60.1699,
   longitude: 24.9384,
   phone: '+358000000000',
