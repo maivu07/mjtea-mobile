@@ -1,6 +1,6 @@
 export const STORE = {
   name: 'MJtea',
-  address: 'Fleminginkatu 2, Helsinki',
+  address: 'Simonkatu, Helsinki',
   latitude: 60.1699,
   longitude: 24.9384,
   phone: '+358000000000',
